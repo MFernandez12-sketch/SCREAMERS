@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | SCREAMERS</title>
+    <script src="scaryaudio.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>SCREAMERS</h1>
+    <nav>
+        <a href="index.html">SCREAMERS</a>
+        <a href="movies.html">Movies</a>
+        <a href="news.html">News</a>
+        <a href="shop.html">Shop</a>
+        <a href="community.html">Community</a>
+        <a href="support-contact.html">Support &amp; Contact</a>
+    </nav>
+</header>
+<hr>
+<main>
+    <h2>Shop</h2>
+    <p>The main source of income to keep the website running.</p>
+    <br>
+
+ <!-- ADDED: Cart link -->
+    <p class="screamers-cart-link">
+        <a href="cart.html">🛒 View Cart (<span id="cartCount">0</span>)</a>
+    </p>
+
+    <!-- ADDED: Spooky shop imagery and purchasable snacks -->
+    <section class="screamers-added-store">
+        <h3>Enter the Midnight Snack Bar</h3>
+        <p>Stock up before the lights go out. Browse our spooky movie-night treats.</p>
+        <img class="screamers-store-image"
+             src="assets/ScaryDrinkSnack.jpg"
+             alt="A spooky concession stand with popcorn, candy, chips, and colorful drinks">
+
+        <div class="screamers-product-grid">
+            <article class="screamers-product">
+                <h4>Graveyard Popcorn</h4>
+                <p>Buttery popcorn for a late-night horror marathon.</p>
+                <strong>$5.99</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Graveyard Popcorn" data-price="5.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Graveyard Popcorn"
+                        data-description="A generous movie-night popcorn tub. The perfect companion for every scream, plot twist, and jump scare.">Description</button>
+            </article>
+
+            <article class="screamers-product">
+                <h4>Blood Moon Soda</h4>
+                <p>A chillingly refreshing red fruit soda.</p>
+                <strong>$3.49</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Blood Moon Soda" data-price="3.49">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Blood Moon Soda"
+                        data-description="A cold, fruity, blood-red themed soda served in a sealed bottle. A refreshing pick for your next frightening feature.">Description</button>
+            </article>
+
+            <article class="screamers-product">
+                <h4>Monster Munch Mix</h4>
+                <p>A crunchy mix of chips and savory snacks.</p>
+                <strong>$4.99</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Monster Munch Mix" data-price="4.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Monster Munch Mix"
+                        data-description="A shareable assortment of crunchy, salty snacks made for long double features and scary movie marathons.">Description</button>
+            </article>
+
+            <article class="screamers-product">
+                <h4>Witching Hour Candy</h4>
+                <p>A sweet assortment of gummy treats and chocolates.</p>
+                <strong>$4.49</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Witching Hour Candy" data-price="4.49">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Witching Hour Candy"
+                        data-description="A colorful mix of gummy treats and bite-sized chocolates. Best enjoyed before midnight... or during the credits.">Description</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ADDED: Merchandise -->
+    <section class="screamers-added-merch">
+        <h3>SCREAMERS Merchandise</h3>
+        <p>Take a piece of the nightmare home with you.</p>
+        <div class="screamers-product-grid">
+            <article class="screamers-product">
+                <h4>SCREAMERS Logo T-Shirt</h4>
+                <p>Black tee with the SCREAMERS logo.</p>
+                <strong>$24.99</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="SCREAMERS Logo T-Shirt" data-price="24.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="SCREAMERS Logo T-Shirt"
+                        data-description="A black short-sleeve shirt featuring the SCREAMERS identity. A simple everyday look for horror fans.">Description</button>
+            </article>
+
+            <article class="screamers-product">
+                <h4>Midnight Horror Mug</h4>
+                <p>A collectible mug for your late-night drinks.</p>
+                <strong>$14.99</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Midnight Horror Mug" data-price="14.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Midnight Horror Mug"
+                        data-description="A themed ceramic mug for coffee, tea, or hot chocolate during your favorite horror films.">Description</button>
+            </article>
+
+            <article class="screamers-product">
+                <h4>Horror Collector Poster</h4>
+                <p>A dramatic print for your movie room.</p>
+                <strong>$12.99</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Horror Collector Poster" data-price="12.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Horror Collector Poster"
+                        data-description="A collectible horror-inspired wall print designed to bring a little cinematic darkness to your room.">Description</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ADDED: Subscription detail and cart controls -->
+    <section class="screamers-subscription-actions">
+        <h3>Choose Your Subscription</h3>
+        <p>View the details or add a membership to your cart.</p>
+        <div class="screamers-product-grid">
+            <article class="screamers-product">
+                <h4>Basic Scream</h4>
+                <strong>$9.99 / month</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Basic Scream Subscription" data-price="9.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Basic Scream — $9.99/month"
+                        data-description="Stream the SCREAMERS horror movie library with ads and access the News and Community pages. A starter membership for horror fans.">Subscription Details</button>
+            </article>
+            <article class="screamers-product">
+                <h4>Premium Scream</h4>
+                <strong>$15.99 / month</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Premium Scream Subscription" data-price="15.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Premium Scream — $15.99/month"
+                        data-description="Enjoy ad-free streaming, early trailers and teasers, and watch parties with other SCREAMERS members.">Subscription Details</button>
+            </article>
+            <article class="screamers-product">
+                <h4>Ultimate Scream</h4>
+                <strong>$20.99 / month</strong><br>
+                <button type="button" class="add-to-cart"
+                        data-name="Ultimate Scream Subscription" data-price="20.99">Add to Cart</button>
+                <button type="button" class="description-button"
+                        data-title="Ultimate Scream — $20.99/month"
+                        data-description="Includes everything in Premium, plus merchandise discounts and perks on snack and drink pick-ups. The ultimate membership for dedicated screamers.">Subscription Details</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ADDED: Reusable description pop-up -->
+    <dialog id="screamersDescriptionDialog" class="screamers-dialog">
+        <button type="button" id="closeDescription" class="screamers-dialog-close"
+                aria-label="Close description">✕</button>
+        <h3 id="descriptionTitle">Product Details</h3>
+        <p id="descriptionText"></p>
+    </dialog>
+
+    <p class="screamers-cart-link"><a href="cart.html">Continue to Cart →</a></p>
+
+</main>
+<hr>
+<footer>
+    <p>&copy; SCREAMERS.</p>
+    <p><a href="index.html">Back to Home</a></p>
+    <script src="shop.js" defer></script>
+</footer>
+</body>
+</html>

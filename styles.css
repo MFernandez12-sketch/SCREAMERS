@@ -1,0 +1,1037 @@
+/* ---------- Horror fonts (Google Fonts) ----------
+   Creepster      - logo (classic creepy, dripping horror-poster lettering)
+   Metal Mania    - headings (jagged, sharp-edged)
+   Special Elite  - navigation, buttons, tags (worn typewriter / case-file look)
+   Crimson Text   - body copy (gothic-leaning serif that stays readable)  */
+@import url("https://fonts.googleapis.com/css2?family=Creepster&family=Metal+Mania&family=Special+Elite&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+/* ---------- Color palette ---------- */
+:root {
+    --deep-black: #0B0B0B;     /* main background */
+    --charcoal: #4A4A4A;       /* cards, panels, borders, surfaces */
+    --blood-red: #D62828;      /* buttons, hover, notifications, logo */
+    --fog-white: #F2F2F2;      /* main text, headings, titles */
+    --toxic-green: #1E6B3A;    /* selected genres, status indicators */
+    --silver-grey: #B7B7B7;    /* secondary text */
+
+    --font-logo: "Creepster", "Chiller", "Impact", fantasy;
+    --font-heading: "Metal Mania", "Creepster", Impact, fantasy;
+    --font-ui: "Special Elite", "Courier New", Courier, monospace;
+    --font-body: "Crimson Text", Georgia, "Times New Roman", serif;
+    --radius: 4px;
+    --max-width: 1100px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--fog-white);
+    background-color: var(--deep-black);
+}
+
+img {
+    max-width: 100%;
+    height:fit-content;
+    display: block;
+}
+
+a {
+    color: var(--blood-red);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--fog-white);
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 2px solid var(--blood-red);
+    outline-offset: 2px;
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--fog-white);
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-top: 1.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--blood-red);
+    display: inline-block;
+}
+
+h3 {
+    font-size: 1.6rem;
+    margin-top: 1.5rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+/* Secondary text */
+header p,
+main > p,
+li p,
+footer p {
+    color: var(--silver-grey);
+}
+
+/* ---------- Dividers (gap between layout blocks) ---------- */
+hr {
+    border: 0;
+    height: 1px;
+    margin: 0;
+    background-color: var(--charcoal);
+}
+
+/* The rule right under the header acts as the black gap in the mockup */
+header + hr {
+    height: 1.5rem;
+    background-color: var(--deep-black);
+}
+
+main hr {
+    margin: 2rem 0;
+}
+
+/* ---------- Header: logo left, navigation right ---------- */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    background-color: var(--charcoal);
+     border-bottom: 4px solid var(--blood-red);
+}
+
+/* Logo: Creepster in Blood Red with a dark drip shadow and red glow.
+   Sits on Deep Black so the red stays legible. */
+header h1 {
+    margin: 0;
+    padding: 0.5rem 2rem;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-logo);
+    font-size: 3.2rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blood-red);
+    background-color: var(--deep-black);
+    text-shadow:
+        2px 3px 0 #5a0d0d,
+        0 0 12px rgba(214, 40, 40, 0.65),
+        0 0 28px rgba(214, 40, 40, 0.35);
+    transition: text-shadow 0.3s ease;
+}
+
+header h1:hover {
+    text-shadow:
+        2px 4px 0 #5a0d0d,
+        0 0 16px rgba(214, 40, 40, 0.9),
+        0 0 40px rgba(214, 40, 40, 0.55);
+}
+
+/* Tagline (support page) sits on its own line under the bar */
+header p {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    padding: 0.5rem 2rem;
+    font-style: italic;
+    font-size: 1.1rem;
+    background-color: var(--deep-black);
+    border-bottom: 1px solid var(--charcoal);
+}
+
+nav {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+}
+
+nav a {
+    padding: 0.5rem 1rem;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.95rem;
+    color: var(--deep-black);
+    background-color: var(--silver-grey);
+    border-radius: var(--radius);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--fog-white);
+    background-color: var(--blood-red);
+    text-decoration: none;
+}
+
+/* Current page */
+nav a[aria-current="page"] {
+    color: var(--fog-white);
+    background-color: var(--blood-red);
+}
+
+/* ---------- Main content ---------- */
+main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+}
+
+/* <br> spacers in the markup are replaced by margins */
+main > br,
+ul > br {
+    display: none;
+}
+
+/* ---------- Figures / hero images ---------- */
+figure {
+    margin: 1.5rem 0;
+}
+
+/* Full width banner images (home page hero) */
+figure img {
+    width: 100%;
+    border: 2px solid var(--charcoal);
+    border-radius: var(--radius);
+}
+
+/* Movie cards: figures that have a caption */
+figure:has(figcaption) {
+    display: inline-block;
+    vertical-align: top;
+    width: 300px;
+    max-width: 100%;
+    margin: 0.75rem 1rem 0.75rem 0;
+    padding: 0.5rem;
+    background-color: var(--charcoal);
+    border: 2px solid var(--charcoal);
+    border-radius: var(--radius);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+figure:has(figcaption):hover {
+    transform: translateY(-4px);
+    border-color: var(--blood-red);
+}
+
+figure:has(figcaption) img {
+    border: 0;
+    border-radius: 2px;
+}
+
+/* Captions double as genre tags */
+figcaption {
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fog-white);
+    background-color: var(--toxic-green);
+    border-radius: var(--radius);
+}
+
+/* ---------- Lists as panels ---------- */
+main ul {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+}
+
+main ul li {
+    margin-bottom: 0.9rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--charcoal);
+    border-left: 4px solid var(--blood-red);
+    border-radius: var(--radius);
+    transition: transform 0.2s ease;
+}
+
+main ul li:hover {
+    transform: translateX(4px);
+}
+
+main ul li p {
+    margin: 0.25rem 0 0;
+    color: var(--silver-grey);
+}
+
+/* Links inside panels (home "Explore", community list) */
+main ul li > a {
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--fog-white);
+}
+
+main ul li > a:hover {
+    color: var(--blood-red);
+}
+
+/* ---------- Sections (support page) ---------- */
+section {
+    padding: 0.5rem 0;
+}
+
+/* ---------- Forms ---------- */
+form {
+    padding: 1.25rem;
+    background-color: var(--charcoal);
+    border-radius: var(--radius);
+}
+
+form p {
+    margin-bottom: 1rem;
+    color: var(--fog-white);
+}
+
+label {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    color: var(--fog-white);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+textarea {
+    width: 100%;
+    max-width: 520px;
+    margin-top: 0.3rem;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--fog-white);
+    background-color: var(--deep-black);
+    border: 1px solid var(--silver-grey);
+    border-radius: var(--radius);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--silver-grey);
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--blood-red);
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.35);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Movie search bar: inline with the button */
+form[method="get"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+form[method="get"] input[type="search"] {
+    flex: 1;
+    min-width: 200px;
+    margin-top: 0;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    padding: 0.65rem 1.5rem;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fog-white);
+    background-color: var(--blood-red);
+    border: 2px solid var(--blood-red);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:hover,
+button:focus-visible {
+    color: var(--blood-red);
+    background-color: var(--deep-black);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ---- Jumpscare ---- */
+#lag-overlay { 
+    position: fixed; 
+    inset: 0; 
+    z-index: 9998; 
+    display: none; 
+    background: rgba(0,0,0,0.35); 
+    cursor: wait; 
+}
+#lag-overlay.active { 
+    display: block; 
+}
+#lag-overlay::after { 
+    content: ""; 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    width: 48px; 
+    height: 48px; 
+    margin: -24px 0 0 -24px;
+    border: 5px solid #777; 
+    border-top-color: #fff; 
+    border-radius: 50%; 
+    animation: lag-spin 1s steps(8) infinite; 
+}
+@keyframes lag-spin { to { transform: rotate(360deg); } }
+
+#jumpscare { 
+    position: fixed; 
+    inset: 0; 
+    z-index: 9999; 
+    display: none; 
+    background: #000; 
+    overflow: hidden; 
+}
+#jumpscare.active { 
+    display: block; 
+}
+#jumpscare img { 
+    display: block; 
+    width: 100vw; 
+    height: 100vh; 
+    object-fit: cover; 
+    animation: bang-shake 0.07s linear infinite; 
+}
+@keyframes bang-shake {
+    0%   { transform: scale(1.06) translate(-6px, 3px); }
+    50%  { transform: scale(1.08) translate(6px, -3px); }
+    100% { transform: scale(1.06) translate(-6px, 3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #jumpscare img { animation: none; }
+    #lag-overlay::after { animation: none; }
+}
+
+/* CART JUMPSCARE */
+
+
+#jumpscareOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+}
+
+#jumpscareGif {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#closeJumpscare {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 100000;
+    background: black;
+    color: white;
+    border: 1px solid white;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 22px;
+}
+
+/* ---------- FAQ (details / summary) ---------- */
+details {
+    margin-bottom: 0.75rem;
+    background-color: var(--charcoal);
+    border-left: 4px solid var(--blood-red);
+    border-radius: var(--radius);
+}
+
+summary {
+    padding: 0.9rem 1.25rem;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    color: var(--fog-white);
+    cursor: pointer;
+}
+
+summary:hover {
+    color: var(--blood-red);
+}
+
+/* Open state uses the green status colour */
+details[open] {
+    border-left-color: var(--toxic-green);
+}
+
+details p {
+    margin: 0;
+    padding: 0 1.25rem 1rem;
+    color: var(--silver-grey);
+}
+
+/* ---------- Contact details ---------- */
+address {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-style: normal;
+    line-height: 1.8;
+    background-color: var(--charcoal);
+    border-left: 4px solid var(--blood-red);
+    border-radius: var(--radius);
+}
+
+address strong {
+    font-family: var(--font-ui);
+    font-weight: 400;
+    color: var(--fog-white);
+}
+
+address a {
+    color: var(--silver-grey);
+    text-decoration: underline;
+}
+
+address a:hover {
+    color: var(--blood-red);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    background-color: var(--charcoal);
+    border-top: 2px solid var(--blood-red);
+}
+
+footer p {
+    margin: 0.25rem 0;
+    font-family: var(--font-ui);
+    color: var(--blood-red);
+}
+
+footer a {
+    color: var(--fog-white);
+}
+
+footer a:hover {
+    color: var(--blood-red);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    header {
+        flex-direction: column;
+    }
+
+    header h1 {
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        font-size: 2.6rem;
+    }
+
+    nav {
+        padding: 0.75rem;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.7rem;
+    }
+
+    main {
+        padding: 0.5rem 1rem 2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    figure:has(figcaption) {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Home page image carousel---------- */
+.carousel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 24;          /* wide banner shape */
+    margin: 1.5rem 0;
+    overflow: hidden;
+    background-color: var(--deep-black);
+    border: 2px solid var(--charcoal);
+    border-radius: var(--radius);
+}
+
+/* All images stacked on top of each other, invisible until their turn */
+.carousel .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: max-content;
+    object-fit: cover;             /* fills the banner without stretching */
+    border: 0;
+    opacity: 0;
+    animation: slideshow 16s infinite;   /* 16s = 3 images x 4 seconds each */
+}
+
+/* Each image starts 4 seconds after the previous one */
+.carousel .slide:nth-child(1) { animation-delay: 0s; }
+.carousel .slide:nth-child(2) { animation-delay: 4s; }
+.carousel .slide:nth-child(3) { animation-delay: 8s; }
+.carousel .slide:nth-child(4) { animation-delay: 12s; }
+
+/* Fade in, hold, fade out */
+@keyframes slideshow {
+    0%   { opacity: 0; }
+    5%   { opacity: 1; }
+    30%  { opacity: 1; }
+    38%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Pause while the mouse is over the banner */
+.carousel:hover .slide {
+    animation-play-state: paused;
+}
+
+/* Accessibility: no animation for people who turn it off; show the first image only */
+@media (prefers-reduced-motion: reduce) {
+    .carousel .slide { animation: none; }
+    .carousel .slide:nth-child(1) { opacity: 1; }
+}
+
+/* ---------- Movies page: Featured Horror gallery (4 x 4) ---------- */
+main ul.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+/* Cancel the panel styling that "main ul li" gives to normal lists */
+main ul.gallery li {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+main ul.gallery li:hover {
+    transform: none;
+}
+
+/* Cards reuse the "figure with caption" look, but fill their grid cell */
+main ul.gallery figure {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+main ul.gallery figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: var(--deep-black);   /* shows while a poster is missing or loading */
+}
+
+@media (max-width: 720px) {
+    main ul.gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Advanced search page ---------- */
+form[method="get"].advanced-search {
+    display: block;          /* undo the inline search-bar layout used on the Movies page */
+}
+
+.advanced-search fieldset {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem 0.5rem;
+    border: 1px solid var(--silver-grey);
+    border-radius: var(--radius);
+}
+
+.advanced-search legend {
+    padding: 0 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--fog-white);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.field-row .field {
+    flex: 1;
+    min-width: 200px;
+}
+
+.advanced-search .field input,
+.advanced-search .field select {
+    margin-top: 0;
+}
+
+.advanced-search input[type="search"],
+.advanced-search input[type="text"] {
+    flex: none;
+}
+
+select,
+input[type="date"] {
+    width: 100%;
+    max-width: 520px;
+    padding: 0.6rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--fog-white);
+    background-color: var(--deep-black);
+    border: 1px solid var(--silver-grey);
+    border-radius: var(--radius);
+    color-scheme: dark;
+}
+
+select:focus,
+input[type="date"]:focus {
+    outline: none;
+    border-color: var(--blood-red);
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.35);
+}
+
+input[type="checkbox"] {
+    accent-color: var(--blood-red);
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ---------- Message failed / sent pop-up (support page) ---------- */
+#send-fail-popup {
+    position: fixed;
+    top: 1.5rem;
+    left: 50%;
+    z-index: 9990;
+    width: max-content;
+    max-width: min(90vw, 480px);
+    padding: 1rem 1.5rem;
+    text-align: center;
+    color: var(--fog-white);
+    background-color: var(--deep-black);
+    border: 2px solid var(--blood-red);
+    border-radius: var(--radius);
+    box-shadow: 0 0 24px rgba(214, 40, 40, 0.6);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -40px) scale(0.4);
+    transition: opacity 0.2s ease, transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+#send-fail-popup strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--blood-red);
+}
+
+#send-fail-popup span {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#send-fail-popup.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+    animation: send-fail-shake 0.08s linear 4 0.4s;
+}
+
+/* Success version uses the green status colour */
+#send-fail-popup.ok {
+    border-color: var(--toxic-green);
+    box-shadow: 0 0 24px rgba(30, 107, 58, 0.6);
+}
+
+#send-fail-popup.ok strong {
+    color: var(--fog-white);
+}
+
+@keyframes send-fail-shake {
+    0%, 100% { transform: translate(-50%, 0) rotate(0deg); }
+    25%      { transform: translate(calc(-50% - 7px), 0) rotate(-1deg); }
+    75%      { transform: translate(calc(-50% + 7px), 0) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #send-fail-popup {
+        transform: translate(-50%, 0);
+        transition: opacity 0.2s ease;
+    }
+    #send-fail-popup.show {
+        animation: none;
+    }
+}
+
+/* Movie page poster: sits on its own line with space below the title */
+
+.movie-poster {
+    display: block;
+    margin-top: 2rem;
+}
+
+/* Shopping! */
+
+.screamers-cart-link {
+    margin: 1.25rem 0;
+    font-weight: bold; 
+}
+
+.screamers-cart-link a {
+    color: #b51f2b; 
+}
+
+.screamers-added-store, .screamers-added-merch, .screamers-subscription-actions {
+    margin: 2rem 0; 
+    padding: 1rem; 
+    border: 1px solid #6d2028;
+    background: rgba(20, 15, 17, 0.06);
+}
+
+.screamers-store-image {
+    display: block; 
+    width: 100%; 
+    max-height: 430px; 
+    object-fit: cover;
+    margin: 1rem 0 1.5rem; 
+    border: 2px solid #6d2028;
+}
+
+.screamers-product-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1rem; 
+    margin-top: 1rem;
+}
+
+.screamers-product {
+    padding: 1rem; 
+    border: 1px solid #777; 
+    background: rgba(0,0,0,.06);
+}
+
+.screamers-product button, .screamers-dialog button {
+    margin: .45rem .25rem .1rem 0; 
+    padding: .5rem .75rem; 
+    cursor: pointer;
+}
+
+.screamers-dialog {
+    max-width: 440px; 
+    width: calc(100% - 2rem); 
+    border: 2px solid #9e2632;
+    padding: 1.5rem; 
+    color: #eee; 
+    background: #171416;
+}
+
+.screamers-dialog::backdrop { 
+    background: rgba(0,0,0,.78); 
+}
+
+.screamers-dialog-close {
+     float: right; 
+}
+
+@media (max-width: 600px) {
+.screamers-added-store, .screamers-added-merch, .screamers-subscription-actions {
+                padding: .75rem;
+        }
+}
+
+/* Shopping Cart */
+
+.cart-wrap { 
+    max-width: 850px; 
+    margin: 2rem auto; 
+    padding: 1rem; 
+}
+
+.cart-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    gap: 1rem; 
+    padding: 1rem 0; 
+    border-bottom: 1px solid #777; 
+    flex-wrap: wrap; 
+}
+
+.cart-item button, .cart-actions button { 
+    padding: .55rem .8rem; 
+    margin: .2rem; 
+    cursor: pointer; 
+}
+
+.cart-total { 
+    text-align: right; 
+    font-size: 1.25rem; 
+    margin-top: 1.5rem; 
+}
+
+.cart-empty { 
+    padding: 2rem; 
+    text-align: center; 
+}
+
+.cart-actions { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: .75rem; 
+    flex-wrap: wrap; 
+    margin-top: 1.5rem; 
+}
+
+.cart-actions a { 
+    padding: .6rem .8rem; 
+}
+
+.cart-note { 
+    font-size: .9rem; 
+    opacity: .8; 
+}
+
+
+/* EMPTY CART DESIGN */
+
+.cart-empty {
+    background-color: #171717;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin: 30px auto;
+    border: 2px solid darkred;
+    border-radius: 12px;
+    max-width: 650px;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.4);
+}
+
+.cart-empty h2 {
+    color: #c00000;
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.cart-empty p {
+    color: #cccccc;
+    font-size: 16px;
+}
+
+.empty-decoration {
+    color: darkred !important;
+    font-size: 65px !important;
+    margin: 25px;
+}
+
+.shop-link {
+    display: inline-block;
+    background-color: darkred;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.shop-link:hover {
+    background-color: #a00000;
+}

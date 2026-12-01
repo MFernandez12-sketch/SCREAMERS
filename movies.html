@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | SCREAMERS</title>
+    <script src="scaryaudio.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>SCREAMERS</h1>
+    <nav>
+        <a href="index.html">SCREAMERS</a>
+        <a href="movies.html">Movies</a>
+        <a href="news.html">News</a>
+        <a href="shop.html">Shop</a>
+        <a href="community.html">Community</a>
+        <a href="support-contact.html">Support &amp; Contact</a>
+    </nav>
+</header>
+<hr>
+<main>
+    <h2>Movies</h2>
+    <form action="advanced-search.html" method="get">
+        <a href="advanced-search.html">Advanced Search</a>
+    </form>
+
+    <br>
+    <h3>Movie Database</h3>
+    <ul>
+        <li><a href="https://www.imdb.com/search/title/?genres=horror" target="_blank" rel="noopener noreferrer">Search for movies of any sub-genre.</a></li>
+        <li><a href="https://letterboxd.com/films/decade/1980s/" target="_blank" rel="noopener noreferrer">Search by decade.</a></li>
+        <li><a href="https://www.themoviedb.org/person" target="_blank" rel="noopener noreferrer">Search by director or actor.</a></li>
+        <li><a href="https://www.rottentomatoes.com/browse/movies_in_theaters/" target="_blank" rel="noopener noreferrer">Search by release date.</a></li>
+        <li class="jumpscare-trigger"> <a href="https://www.youtube.com/@movieclipsTRAILERS" target="_blank" rel="noopener noreferrer">Watch trailers.</a></li>
+    </ul>
+    <div id="lag-overlay" aria-hidden="true"></div>
+    <div id="jumpscare" aria-hidden="true">
+        <img src="assets/jumpscare.gif" alt="">
+    </div>
+
+    <script src="jumpscare.js"></script> 
+    <p><a href="advanced-search.html">Or go to the Advanced Search page! &rarr;</a></p>
+
+    <br>
+    <h3>Featured Horror</h3>
+    <ul class="gallery">
+        <li>
+            <figure>
+                <a href="the-evil-dead.html"><img src="assets/TheEvilDead.jpg" alt="Poster for The Evil Dead (1981)" loading="lazy"></a>
+                <figcaption>The Evil Dead (1981)</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <a href="carrie.html"><img src="assets/Carrie.jpg" alt="Poster for Carrie (1976)" loading="lazy"></a>
+                <figcaption>Carrie (1976)</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <a href="the-mist.html"><img src="assets/TheMist.jpg" alt="Poster for The Mist (2007)" loading="lazy"></a>
+                <figcaption>The Mist (2007)</figcaption>
+            </figure>
+        </li>
+        <li>
+            <figure>
+                <a href="cloverfield.html"><img src="assets/Cloverfield.jpg" alt="Poster for Cloverfield (2008)" loading="lazy"></a>
+                <figcaption>Cloverfield (2008)</figcaption>
+            </figure>
+        </li>
+    </ul>
+</main>
+<hr>
+<footer>
+    <p>&copy; SCREAMERS.</p>
+    <p><a href="index.html">Back to Home</a></p>
+</footer>
+</body>
+</html>

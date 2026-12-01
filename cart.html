@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | SCREAMERS</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="cart.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>SCREAMERS</h1>
+    <nav>
+        <a href="index.html">SCREAMERS</a>
+        <a href="movies.html">Movies</a>
+        <a href="news.html">News</a>
+        <a href="shop.html">Shop</a>
+        <a href="community.html">Community</a>
+        <a href="support-contact.html">Support &amp; Contact</a>
+    </nav>
+</header>
+<hr>
+<main class="cart-wrap">
+    <h2>Your Cart</h2>
+    <p>Everything you need for a frighteningly good movie night.</p>
+    <div id="cartItems" aria-live="polite"></div>
+    <div id="cartSummary"></div>
+    <p class="cart-note">Demo cart only: checkout is not connected to a payment or ordering service.</p>
+    <div class="cart-actions">
+        <a href="shop.html">← Continue Shopping</a>
+        <button type="button" id="clearCart">Clear Cart</button>
+        <button type="button" id="checkoutButton">Proceed to Checkout</button>
+    </div>
+</main>
+
+<div id="jumpscareOverlay">
+    <button id="closeJumpscare" aria-label="Close jumpscare">✕</button>
+
+    <img
+        id="jumpscareGif"
+        src="assets/CartJumpscare.gif"
+        alt="SCREAMERS jumpscare"
+    >
+
+    <audio id="jumpscareAudio" src="sounds/CartJumpscare.mp3" preload="auto"></audio>
+</div>
+
+<script src="cartjumpscare.js" defer></script>
+
+<hr>
+<footer>
+    <p>&copy; SCREAMERS.</p>
+    <p><a href="index.html">Back to Home</a></p>
+</footer>
+</body>
+</html>

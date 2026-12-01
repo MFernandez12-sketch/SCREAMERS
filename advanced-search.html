@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Search | SCREAMERS</title>
+    <script src="scaryaudio.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>SCREAMERS</h1>
+    <nav>
+        <a href="index.html">SCREAMERS</a>
+        <a href="movies.html">Movies</a>
+        <a href="news.html">News</a>
+        <a href="shop.html">Shop</a>
+        <a href="community.html">Community</a>
+        <a href="support-contact.html">Support &amp; Contact</a>
+    </nav>
+</header>
+<hr>
+<main>
+    <h2>Advanced Movie Search</h2>
+    <form action="#" method="get">
+        <fieldset>
+            <legend>Keywords</legend>
+            <label for="q">Title or keyword:</label>
+            <input type="search" id="q" name="q">
+        </fieldset>
+
+        <fieldset id="sub-genre">
+            <legend>Sub-genre</legend>
+            <label for="genre">Sub-genre:</label>
+            <select id="genre" name="genre">
+                <option value="">Any</option>
+                <option>Slasher</option>
+                <option>Supernatural</option>
+                <option>Psychological</option>
+                <option>Body Horror</option>
+                <option>Found Footage</option>
+                <option>Folk Horror</option>
+                <option>Creature Feature</option>
+                <option>Zombie</option>
+                <option>Gothic</option>
+                <option>Horror Comedy</option>
+            </select>
+        </fieldset>
+
+        <fieldset id="decade">
+            <legend>Decade</legend>
+            <label for="decade-select">Decade:</label>
+            <select id="decade-select" name="decade">
+                <option value="">Any</option>
+                <option>1920s</option><option>1930s</option><option>1940s</option>
+                <option>1950s</option><option>1960s</option><option>1970s</option>
+                <option>1980s</option><option>1990s</option><option>2000s</option>
+                <option>2010s</option><option>2020s</option>
+            </select>
+        </fieldset>
+
+        <fieldset id="people">
+            <legend>Director or Actor</legend>
+            <label for="director">Director:</label>
+            <input type="text" id="director" name="director">
+            <br>
+            <label for="actor">Actor:</label>
+            <input type="text" id="actor" name="actor">
+        </fieldset>
+
+        <fieldset id="release-date">
+            <legend>Release Date</legend>
+            <label for="date-from">From:</label>
+            <input type="date" id="date-from" name="date_from">
+            <label for="date-to">To:</label>
+            <input type="date" id="date-to" name="date_to">
+        </fieldset>
+
+        <fieldset id="trailers">
+            <legend>Options</legend>
+            <label>
+                <input type="checkbox" name="has_trailer" value="1">
+                Only show movies with trailers
+            </label>
+            <br>
+            <label for="sort">Sort by:</label>
+            <select id="sort" name="sort">
+                <option value="relevance">Relevance</option>
+                <option value="title">Title (A-Z)</option>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+            </select>
+        </fieldset>
+
+        <br>
+        <button type="submit">Search</button>
+        <button type="reset">Clear</button>
+    </form>
+
+    <p><a href="movies.html">&larr; Back to Movies</a></p>
+</main>
+<hr>
+<footer>
+    <p>&copy; SCREAMERS.</p>
+    <p><a href="index.html">Back to Home</a></p>
+</footer>
+<script src="advanced-search.js"></script>
+</body>
+</html>
